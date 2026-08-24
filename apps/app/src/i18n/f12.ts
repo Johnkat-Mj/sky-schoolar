@@ -1,0 +1,88 @@
+import type { Locale } from './dictionaries'
+
+const fr = {
+  'profile.real.loading': 'Chargement du profil…',
+  'profile.real.errorTitle': 'Profil indisponible',
+  'profile.real.retry': 'Réessayer',
+  'profile.real.authRequired': 'Votre session a expiré. Reconnectez-vous pour continuer.',
+  'profile.real.validationError': 'Vérifiez les informations saisies.',
+  'profile.real.genericError': 'Le profil ne peut pas être enregistré pour le moment.',
+  'profile.real.avatarAlt': 'Photo de profil de {name}',
+  'profile.real.navigation': 'Navigation du profil',
+  'profile.real.nameInvalid': 'Le nom doit contenir au moins deux caractères.',
+  'profile.real.emailReadOnly': 'L’adresse e-mail ne peut pas être modifiée ici.',
+  'profile.real.avatarUrl': 'URL de l’avatar',
+  'profile.real.avatarInvalid': 'Utilisez une URL HTTP ou HTTPS valide.',
+  'profile.real.avatarHelp': 'Laissez vide pour afficher vos initiales.',
+  'profile.real.saved': 'Votre profil a été enregistré.',
+  'profile.real.locale.fr': 'Français',
+  'profile.real.locale.sw': 'Kiswahili',
+  'profile.real.locale.en': 'English',
+  'profile.real.locale.ln': 'Lingála',
+} as const
+
+const en: Record<keyof typeof fr, string> = {
+  'profile.real.loading': 'Loading profile…',
+  'profile.real.errorTitle': 'Profile unavailable',
+  'profile.real.retry': 'Try again',
+  'profile.real.authRequired': 'Your session has expired. Sign in again to continue.',
+  'profile.real.validationError': 'Review the information you entered.',
+  'profile.real.genericError': 'The profile cannot be saved right now.',
+  'profile.real.avatarAlt': 'Profile picture for {name}',
+  'profile.real.navigation': 'Profile navigation',
+  'profile.real.nameInvalid': 'The name must contain at least two characters.',
+  'profile.real.emailReadOnly': 'The email address cannot be changed here.',
+  'profile.real.avatarUrl': 'Avatar URL',
+  'profile.real.avatarInvalid': 'Use a valid HTTP or HTTPS URL.',
+  'profile.real.avatarHelp': 'Leave blank to display your initials.',
+  'profile.real.saved': 'Your profile has been saved.',
+  'profile.real.locale.fr': 'Français',
+  'profile.real.locale.sw': 'Kiswahili',
+  'profile.real.locale.en': 'English',
+  'profile.real.locale.ln': 'Lingála',
+}
+
+const sw: Record<keyof typeof fr, string> = {
+  'profile.real.loading': 'Inapakia wasifu…',
+  'profile.real.errorTitle': 'Wasifu haupatikani',
+  'profile.real.retry': 'Jaribu tena',
+  'profile.real.authRequired': 'Kipindi chako kimeisha. Ingia tena ili kuendelea.',
+  'profile.real.validationError': 'Kagua taarifa ulizoingiza.',
+  'profile.real.genericError': 'Wasifu hauwezi kuhifadhiwa kwa sasa.',
+  'profile.real.avatarAlt': 'Picha ya wasifu ya {name}',
+  'profile.real.navigation': 'Urambazaji wa wasifu',
+  'profile.real.nameInvalid': 'Jina lazima liwe na angalau herufi mbili.',
+  'profile.real.emailReadOnly': 'Barua pepe haiwezi kubadilishwa hapa.',
+  'profile.real.avatarUrl': 'URL ya picha',
+  'profile.real.avatarInvalid': 'Tumia URL halali ya HTTP au HTTPS.',
+  'profile.real.avatarHelp': 'Acha wazi ili kuonyesha herufi za jina lako.',
+  'profile.real.saved': 'Wasifu wako umehifadhiwa.',
+  'profile.real.locale.fr': 'Français',
+  'profile.real.locale.sw': 'Kiswahili',
+  'profile.real.locale.en': 'English',
+  'profile.real.locale.ln': 'Lingála',
+}
+
+const ln: Record<keyof typeof fr, string> = {
+  'profile.real.loading': 'Profil ezali kokota…',
+  'profile.real.errorTitle': 'Profil ezali te',
+  'profile.real.retry': 'Meka lisusu',
+  'profile.real.authRequired': 'Session na yo esili. Kota lisusu mpo na kokoba.',
+  'profile.real.validationError': 'Tala lisusu sango oyo okotisi.',
+  'profile.real.genericError': 'Tokoki kobomba profil sikoyo te.',
+  'profile.real.avatarAlt': 'Elilingi ya profil ya {name}',
+  'profile.real.navigation': 'Navigation ya profil',
+  'profile.real.nameInvalid': 'Kombo esengeli kozala na bilembo mibale to koleka.',
+  'profile.real.emailReadOnly': 'Email ekoki kobongwana awa te.',
+  'profile.real.avatarUrl': 'URL ya elilingi',
+  'profile.real.avatarInvalid': 'Salela URL HTTP to HTTPS oyo ebongi.',
+  'profile.real.avatarHelp': 'Tika mpamba mpo na kolakisa bilembo ya kombo na yo.',
+  'profile.real.saved': 'Profil na yo ebombami.',
+  'profile.real.locale.fr': 'Français',
+  'profile.real.locale.sw': 'Kiswahili',
+  'profile.real.locale.en': 'English',
+  'profile.real.locale.ln': 'Lingála',
+}
+
+export type F12TranslationKey = keyof typeof fr
+export const f12Messages: Record<Locale, Record<F12TranslationKey, string>> = { fr, en, sw, ln }

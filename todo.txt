@@ -1,0 +1,10 @@
+-> Contact Mr Mimile
+
+
+---- Sky Schoolar
+=> https://lovable.dev/projects/1d069e94-3d9a-4c53-b339-7e244a01abb9
+Export table layout, reajuste current layout to fit lovable style :
+----> title , justify between [ icon bell notifications + status sync]
+
+----> Sur sidebar : user doit revenir sur le cote de modules comme last items, a la place d'affichage du user on va fetch current year school comme sur le design lovable
+----> View mode style : view as card, view as table, view as list : Student list, paiement listes,...

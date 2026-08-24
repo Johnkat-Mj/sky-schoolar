@@ -1,0 +1,46 @@
+{
+  "name": "@schoolar/app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build && tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm run test:unit && pnpm run test:components",
+    "test:unit": "node --test src/shared/api/api-error.test.ts src/entities/member/member.test.ts src/entities/role/role.test.ts src/entities/permission/permission.test.ts src/entities/school-settings/school-settings.test.ts src/entities/currency/currency.test.ts src/entities/onboarding/onboarding.test.ts src/entities/academic/academic.test.ts src/entities/staff/staff.test.ts src/entities/enrollment/enrollment.test.ts src/entities/payment/finance.test.ts src/entities/audit-log/audit-log.test.ts src/entities/report/report.test.ts src/entities/session/session.test.ts src/shared/config/active-school.test.ts",
+    "test:components": "vitest run src/pages/staff/profile/*.test.tsx",
+    "preview": "vite preview",
+    "start": "node .output/server/index.mjs"
+  },
+  "dependencies": {
+    "@schoolar/api": "workspace:*",
+    "@schoolar/shared": "workspace:*",
+    "@schoolar/ui": "workspace:*",
+    "@tanstack/react-query": "^5.91.0",
+    "@tanstack/react-query-devtools": "^5.91.3",
+    "@tanstack/react-router": "^1.170.17",
+    "@tanstack/react-router-devtools": "^1.167.0",
+    "@tanstack/react-router-ssr-query": "^1.167.1",
+    "@tanstack/react-start": "^1.168.27",
+    "@tuyau/core": "catalog:",
+    "@tuyau/react-query": "^1.1.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "ts-pattern": "catalog:"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.2",
+    "@tanstack/devtools-vite": "^0.8.3",
+    "@tanstack/react-devtools": "^0.10.9",
+    "@types/node": "^25.5.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "jsdom": "^27.2.0",
+    "nitro": "3.0.260610-beta",
+    "tailwindcss": "^4.3.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.14",
+    "vitest": "^4.0.15"
+  }
+}

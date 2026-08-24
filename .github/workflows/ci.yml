@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: schoolar_test
+          POSTGRES_USER: schoolar
+          POSTGRES_PASSWORD: schoolar_dev
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U schoolar -d schoolar_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.32.1
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: cp apps/api/.env.example apps/api/.env
+
+      - run: pnpm db:migrate
+        env:
+          NODE_ENV: test
+          DB_HOST: localhost
+          DB_PORT: 5433
+          DB_USER: schoolar
+          DB_PASSWORD: schoolar_dev
+          DB_DATABASE: schoolar_test
+
+      - run: pnpm format:check
+
+      - run: pnpm lint
+
+      - run: pnpm typecheck
+
+      - run: pnpm --filter @schoolar/api build
+
+      - run: pnpm --filter @schoolar/app build
+
+      - run: pnpm test

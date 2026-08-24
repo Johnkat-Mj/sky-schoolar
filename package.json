@@ -1,0 +1,30 @@
+{
+  "name": "@acme/monorepo",
+  "scripts": {
+    "prepare": "lefthook install",
+    "dev": "turbo dev --ui=tui",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "lint": "oxlint --type-aware",
+    "lint:fix": "oxlint --type-aware --fix",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test"
+  },
+  "devDependencies": {
+    "@adonisjs/eslint-plugin": "^2.2.2",
+    "@julr/tooling-configs": "^6.1.2",
+    "@types/node": "^26.1.0",
+    "lefthook": "^2.1.9",
+    "oxfmt": "^0.57.0",
+    "oxlint": "^1.72.0",
+    "oxlint-tsgolint": "^0.24.0",
+    "turbo": "^2.10.3",
+    "typescript": "^5.9.3"
+  },
+  "packageManager": "pnpm@10.32.1",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "lefthook"
+    ]
+  }
+}
